@@ -50,10 +50,20 @@
     .splash-card {
       padding: 32px 38px;
       border-radius: 18px;
-      background: linear-gradient(145deg, rgba(17, 24, 39, 0.95), rgba(17, 24, 39, 0.7));
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.95), rgba(17, 24, 39, 0.75));
+      border: 1px solid rgba(255, 255, 255, 0.1);
       box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
       text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .splash-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 30%, rgba(124, 58, 237, 0.18), transparent 40%),
+                  radial-gradient(circle at 80% 70%, rgba(16, 185, 129, 0.2), transparent 42%);
+      pointer-events: none;
     }
     .splash-card .logo {
       display: inline-flex;
@@ -68,10 +78,20 @@
       box-shadow: 0 20px 40px rgba(124, 58, 237, 0.3);
     }
     .splash-card p {
-      margin: 14px 0 0;
+      margin: 10px 0 0;
       color: #cbd5e1;
       font-weight: 600;
       font-size: 14px;
+    }
+    .splash-loader {
+      margin: 18px auto 0;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.12);
+      border-top-color: #7c3aed;
+      border-right-color: #10b981;
+      animation: spin 1s linear infinite;
     }
     header {
       padding: 24px clamp(18px, 4vw, 38px);
@@ -308,6 +328,52 @@
       font-size: 12px;
       color: var(--muted);
     }
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+      color: #e2e8f0;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .pill-badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .metric {
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      text-align: center;
+    }
+    .metric .label {
+      font-size: 11px;
+      letter-spacing: 0.2px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .metric .value {
+      margin-top: 4px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #e5e7eb;
+    }
     .list {
       margin: 10px 0 0;
       padding-left: 18px;
@@ -329,14 +395,15 @@
   <div id="splash" class="splash">
     <div class="splash-card">
       <div class="logo">IPO JSS</div>
-      <p>Premium IPO tracker is loading...</p>
+      <p>Trade GMP. Trade Smart.</p>
+      <div class="splash-loader"></div>
     </div>
   </div>
 
   <header>
     <div class="brand">
       <div class="pill">IPO JSS</div>
-      <div>All Open, Closed & Upcoming IPO Tracker</div>
+      <div>Trade GMP. Trade Smart.</div>
     </div>
     <div class="filter-row">
       <div class="search">
@@ -365,6 +432,7 @@
       {
         name: "Rurih Industries",
         status: "closed",
+        board: "Mainboard",
         openDate: "02 Dec 2025",
         closeDate: "05 Dec 2025",
         priceBand: "₹120 - ₹128",
@@ -374,6 +442,10 @@
         listing: "12 Dec 2025",
         gmp: "+18%",
         listingGains: "+15.4%",
+        subscribers: "3.8x",
+        qib: "5.1x",
+        nii: "3.0x",
+        retail: "2.2x",
         description: "Specialty chemicals manufacturer with export focus.",
         sector: "Chemicals",
         exchange: "NSE | BSE",
@@ -390,6 +462,7 @@
       {
         name: "Nova Mobility",
         status: "open",
+        board: "Mainboard",
         openDate: "14 Dec 2025",
         closeDate: "18 Dec 2025",
         priceBand: "₹410 - ₹432",
@@ -399,6 +472,10 @@
         listing: "23 Dec 2025",
         gmp: "+22%",
         listingGains: null,
+        subscribers: "—",
+        qib: "—",
+        nii: "—",
+        retail: "—",
         description: "EV drivetrain & battery pack maker with strong OEM tie-ups.",
         sector: "EV / Auto",
         exchange: "NSE | BSE",
@@ -415,6 +492,7 @@
       {
         name: "ByteStack Cloud",
         status: "upcoming",
+        board: "Mainboard",
         openDate: "27 Dec 2025",
         closeDate: "30 Dec 2025",
         priceBand: "₹720 - ₹760",
@@ -424,6 +502,10 @@
         listing: "03 Jan 2026",
         gmp: "+8%",
         listingGains: null,
+        subscribers: "—",
+        qib: "—",
+        nii: "—",
+        retail: "—",
         description: "Cloud infra + edge CDN provider, profitable for 3+ years.",
         sector: "Tech",
         exchange: "NSE | BSE",
@@ -440,6 +522,7 @@
       {
         name: "AgriNova Seeds",
         status: "closed",
+        board: "Mainboard",
         openDate: "21 Nov 2025",
         closeDate: "25 Nov 2025",
         priceBand: "₹155 - ₹165",
@@ -449,6 +532,10 @@
         listing: "02 Dec 2025",
         gmp: "+10%",
         listingGains: "+11.2%",
+        subscribers: "2.4x",
+        qib: "3.1x",
+        nii: "2.0x",
+        retail: "1.6x",
         description: "Hybrid seeds & agri biotech firm with 20% export revenue.",
         sector: "Agri",
         exchange: "NSE | BSE",
@@ -465,6 +552,7 @@
       {
         name: "Metro Realty REIT",
         status: "open",
+        board: "Mainboard",
         openDate: "13 Dec 2025",
         closeDate: "17 Dec 2025",
         priceBand: "₹95 - ₹100",
@@ -474,6 +562,10 @@
         listing: "22 Dec 2025",
         gmp: "+5%",
         listingGains: null,
+        subscribers: "—",
+        qib: "—",
+        nii: "—",
+        retail: "—",
         description: "Yield-focused REIT with grade-A commercial portfolio.",
         sector: "Real Estate",
         exchange: "NSE",
@@ -490,6 +582,7 @@
       {
         name: "Sunrise Diagnostics",
         status: "open",
+        board: "Mainboard",
         openDate: "15 Dec 2025",
         closeDate: "19 Dec 2025",
         priceBand: "₹320 - ₹338",
@@ -499,6 +592,10 @@
         listing: "24 Dec 2025",
         gmp: "+12%",
         listingGains: null,
+        subscribers: "—",
+        qib: "—",
+        nii: "—",
+        retail: "—",
         description: "Pan-India diagnostics chain with strong franchise network.",
         sector: "Healthcare",
         exchange: "NSE | BSE",
@@ -515,6 +612,7 @@
       {
         name: "TerraCement",
         status: "closed",
+        board: "Mainboard",
         openDate: "28 Nov 2025",
         closeDate: "02 Dec 2025",
         priceBand: "₹215 - ₹225",
@@ -524,6 +622,10 @@
         listing: "09 Dec 2025",
         gmp: "+7%",
         listingGains: "+6.5%",
+        subscribers: "1.9x",
+        qib: "2.7x",
+        nii: "1.6x",
+        retail: "1.2x",
         description: "Mid-cap cement player with strong North India presence.",
         sector: "Cement",
         exchange: "NSE | BSE",
@@ -540,6 +642,7 @@
       {
         name: "SkyKart Logistics",
         status: "upcoming",
+        board: "Mainboard",
         openDate: "05 Jan 2026",
         closeDate: "08 Jan 2026",
         priceBand: "₹150 - ₹160",
@@ -549,6 +652,10 @@
         listing: "13 Jan 2026",
         gmp: "+6%",
         listingGains: null,
+        subscribers: "—",
+        qib: "—",
+        nii: "—",
+        retail: "—",
         description: "Express logistics + warehousing player for D2C brands.",
         sector: "Logistics",
         exchange: "NSE | BSE",
@@ -565,6 +672,7 @@
       {
         name: "NeoFin Services",
         status: "open",
+        board: "Mainboard",
         openDate: "12 Dec 2025",
         closeDate: "16 Dec 2025",
         priceBand: "₹280 - ₹295",
@@ -574,6 +682,10 @@
         listing: "21 Dec 2025",
         gmp: "+9%",
         listingGains: null,
+        subscribers: "—",
+        qib: "—",
+        nii: "—",
+        retail: "—",
         description: "Retail-focused NBFC with digital lending rails.",
         sector: "Financials",
         exchange: "NSE | BSE",
@@ -590,6 +702,7 @@
       {
         name: "Arctic Beverages",
         status: "upcoming",
+        board: "SME",
         openDate: "22 Dec 2025",
         closeDate: "26 Dec 2025",
         priceBand: "₹140 - ₹150",
@@ -599,6 +712,10 @@
         listing: "02 Jan 2026",
         gmp: "+4%",
         listingGains: null,
+        subscribers: "—",
+        qib: "—",
+        nii: "—",
+        retail: "—",
         description: "Bottled water & functional drinks brand expanding nationally.",
         sector: "FMCG",
         exchange: "NSE | BSE",
@@ -615,6 +732,7 @@
       {
         name: "Helio Renewables",
         status: "closed",
+        board: "Mainboard",
         openDate: "30 Nov 2025",
         closeDate: "04 Dec 2025",
         priceBand: "₹460 - ₹475",
@@ -624,6 +742,10 @@
         listing: "10 Dec 2025",
         gmp: "+14%",
         listingGains: "+12.1%",
+        subscribers: "4.4x",
+        qib: "6.0x",
+        nii: "3.8x",
+        retail: "2.5x",
         description: "Utility-scale solar IPP with storage pilots in progress.",
         sector: "Renewables",
         exchange: "NSE | BSE",
@@ -640,6 +762,7 @@
       {
         name: "AeroTech Avionics",
         status: "upcoming",
+        board: "Mainboard",
         openDate: "10 Jan 2026",
         closeDate: "14 Jan 2026",
         priceBand: "₹520 - ₹545",
@@ -649,6 +772,10 @@
         listing: "20 Jan 2026",
         gmp: "+11%",
         listingGains: null,
+        subscribers: "—",
+        qib: "—",
+        nii: "—",
+        retail: "—",
         description: "Avionics & flight control systems supplier to OEMs.",
         sector: "Aerospace",
         exchange: "NSE | BSE",
@@ -665,6 +792,7 @@
       {
         name: "UrbanFab Interiors",
         status: "closed",
+        board: "SME",
         openDate: "18 Nov 2025",
         closeDate: "21 Nov 2025",
         priceBand: "₹180 - ₹188",
@@ -674,6 +802,10 @@
         listing: "29 Nov 2025",
         gmp: "+3%",
         listingGains: "+2.8%",
+        subscribers: "1.5x",
+        qib: "1.9x",
+        nii: "1.2x",
+        retail: "1.1x",
         description: "Modular interiors & furniture brand for urban homes.",
         sector: "Consumer Durables",
         exchange: "NSE | BSE",
@@ -690,6 +822,7 @@
       {
         name: "Medivance Pharma",
         status: "open",
+        board: "Mainboard",
         openDate: "11 Dec 2025",
         closeDate: "15 Dec 2025",
         priceBand: "₹510 - ₹535",
@@ -699,6 +832,10 @@
         listing: "20 Dec 2025",
         gmp: "+16%",
         listingGains: null,
+        subscribers: "—",
+        qib: "—",
+        nii: "—",
+        retail: "—",
         description: "Specialty pharma with complex injectables portfolio.",
         sector: "Pharma",
         exchange: "NSE | BSE",
@@ -715,6 +852,7 @@
       {
         name: "GreenFields Organics",
         status: "upcoming",
+        board: "SME",
         openDate: "07 Jan 2026",
         closeDate: "11 Jan 2026",
         priceBand: "₹165 - ₹175",
@@ -724,6 +862,10 @@
         listing: "17 Jan 2026",
         gmp: "+5%",
         listingGains: null,
+        subscribers: "—",
+        qib: "—",
+        nii: "—",
+        retail: "—",
         description: "Organic food brand with farm-to-table supply chain.",
         sector: "FMCG",
         exchange: "NSE | BSE",
@@ -772,6 +914,7 @@
             <div class="tag">Close: ${ipo.closeDate}</div>
             <div class="tag">Exchange: ${ipo.exchange}</div>
             <div class="tag">Sector: ${ipo.sector}</div>
+            <div class="pill-badge"><span class="dot"></span>${ipo.board || "Mainboard"}</div>
           </div>
           <div class="meta">
             <div><strong>Price Band</strong>${ipo.priceBand}</div>
@@ -781,6 +924,12 @@
             <div><strong>Allotment</strong>${ipo.allotment}</div>
             <div><strong>Listing</strong>${ipo.listing}</div>
             <div><strong>Listing Gains</strong>${ipo.listingGains ?? "—"}</div>
+          </div>
+          <div class="metrics">
+            <div class="metric"><div class="label">Subscribers</div><div class="value">${ipo.subscribers ?? "—"}</div></div>
+            <div class="metric"><div class="label">QIB</div><div class="value">${ipo.qib ?? "—"}</div></div>
+            <div class="metric"><div class="label">NII</div><div class="value">${ipo.nii ?? "—"}</div></div>
+            <div class="metric"><div class="label">Retail</div><div class="value">${ipo.retail ?? "—"}</div></div>
           </div>
           <details>
             <summary>Details & Allotment</summary>
